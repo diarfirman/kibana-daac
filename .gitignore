@@ -1,0 +1,12 @@
+# Abaikan folder instalasi Terraform
+.terraform/
+
+# Abaikan file state (database Terraform)
+*.tfstate
+*.tfstate.backup
+
+# Abaikan file yang berisi password asli (lokal)
+terraform.tfvars
+
+# Abaikan file sistem
+.DS_Store
