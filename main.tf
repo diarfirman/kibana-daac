@@ -9,7 +9,7 @@ terraform {
 
 provider "elasticstack" {
   kibana {
-    url      = var.kibana_url
+    endpoints = [var.kibana_url]
     username = var.kibana_user
     password = var.kibana_password
   }
