@@ -1,0 +1,27 @@
+name: "Kibana Dashboard Deploy"
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    env:
+      TF_VAR_kibana_url: ${{ secrets.KIBANA_URL }}
+      TF_VAR_kibana_user: ${{ secrets.KIBANA_USER }}
+      TF_VAR_kibana_password: ${{ secrets.KIBANA_PASSWORD }}
+    
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v2
+
+      - name: Terraform Init
+        run: terraform init
+
+      - name: Terraform Apply
+        run: terraform apply -auto-approve
